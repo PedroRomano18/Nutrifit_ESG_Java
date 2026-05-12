@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ListaDeEntregas",
+  "description": "Schema de validação para a listagem de entregas da API NutriFit ESG",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["numeroEntrega", "numeroPedido", "nomeEntregador", "statusEntrega", "dataEntrega"],
+    "properties": {
+      "numeroEntrega": {
+        "type": "integer"
+      },
+      "numeroPedido": {
+        "type": "integer"
+      },
+      "nomeEntregador": {
+        "type": "string"
+      },
+      "statusEntrega": {
+        "type": "string",
+        "enum": ["EM_SEPARACAO", "EM_TRANSITO", "ENTREGUE", "CANCELADO"]
+      },
+      "dataEntrega": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    "additionalProperties": false
+  }
+}

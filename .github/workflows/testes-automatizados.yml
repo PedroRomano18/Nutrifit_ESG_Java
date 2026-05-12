@@ -1,0 +1,43 @@
+name: Testes Automatizados BDD - NutriFit ESG
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Executar Testes Cucumber
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Executar testes automatizados
+        run: mvn test -B --no-transfer-progress
+
+      - name: Publicar relatório Cucumber (HTML)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cucumber-report-html
+          path: target/cucumber-reports/cucumber.html
+          retention-days: 30
+
+      - name: Publicar relatório Cucumber (JSON)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cucumber-report-json
+          path: target/cucumber-reports/cucumber.json
+          retention-days: 30
